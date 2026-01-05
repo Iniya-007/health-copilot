@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Food Health Co-Pilot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1>🍽️ AI Food Health Co-Pilot</h1>
+  <p class="subtitle">
+    Scan or paste ingredients. I’ll think like a consumer.
+  </p>
+
+  <!-- INPUT OPTIONS -->
+  <div class="input-options">
+
+    <!-- SCAN OPTION: CAMERA + GALLERY -->
+    <label class="scan-btn">
+      📷 Scan Ingredients (Camera / Gallery)
+      <input
+        type="file"
+        accept="image/*"
+        capture="environment"
+        hidden
+        onchange="handleImageUpload(event)"
+      >
+    </label>
+
+    <p class="or">OR</p>
+
+    <!-- PASTE OPTION -->
+    <textarea id="ingredients"
+      placeholder="Paste ingredients here (e.g. Turmeric, Ginger, Sugar)">
+    </textarea>
+
+  </div>
+
+  <button onclick="analyzeIngredients()">Understand this</button>
+
+  <div id="thinking" class="thinking hidden">
+    🤖 Thinking like a consumer…
+  </div>
+
+  <!-- MAIN AI ANSWER -->
+  <div id="result" class="hidden"></div>
+
+  <!-- CHATBOT ON HOME PAGE -->
+  <div id="chatSection" class="chat hidden">
+    <h2>💬 Ask Follow-up Questions</h2>
+
+    <div id="chatBox"></div>
+
+    <div class="chat-input">
+      <input
+        type="text"
+        id="userQuestion"
+        placeholder="Ask anything… (safe daily? pregnancy? alternatives?)"
+      />
+      <button onclick="askAI()">Ask</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
